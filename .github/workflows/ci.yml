@@ -44,13 +44,13 @@ jobs:
       # its next cron. actionlint catches the YAML and the Actions-specific
       # mistakes, including the shell scripts embedded in run: blocks.
       - name: actionlint
-        uses: raven-actions/actionlint@3d39aea434753780c3b3d4a1a31c854b4dbf49d7 # v2.2.0
+        uses: raven-actions/actionlint@b2c081142d48083ced1b35912160cab58b91b816 # v2.3.0
 
       # zizmor catches the security mistakes: unpinned actions, persisted
       # credentials, untrusted values expanded into run: scripts, excessive
       # permissions.
       - name: zizmor
-        uses: zizmorcore/zizmor-action@45d7276c9ca790aabd705e31ca99c6185c3e76dd # v0.8.1
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
         with:
           advanced-security: false # fail the job on findings instead of uploading SARIF
 
@@ -220,7 +220,7 @@ jobs:
     permissions: {}
     steps:
       - id: app-token
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ secrets.DEVENVY_BOT_CLIENT_ID }}
           private-key: ${{ secrets.DEVENVY_BOT_PRIVATE_KEY }}
